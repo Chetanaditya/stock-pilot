@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="WorkSpace — demonstration office furniture catalog with indicative bulk pricing, stock and delivery estimates from Hyderabad. All data is illustrative and excludes GST."
+    />
+    <title>WorkSpace — Office Furniture Supplier (Demonstration)</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="ws-container">
+        <h2 id="assistant-heading">Ask WorkSpace</h2>
+        <p>Ask about products, specifications, demonstration stock, bulk quotations excluding GST and delivery estimates — or add items to your quotation draft on this page.</p>
+        <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below, using your own API key. Demonstration data only; nothing here places an order.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </section>
+    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/site.js"></script>
+  </body>
+</html>

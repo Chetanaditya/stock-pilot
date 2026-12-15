@@ -1,0 +1,80 @@
+{
+  "brand": "WorkSpace Assistant",
+  "networks": [
+    {
+      "name": "workspace_assistant",
+      "front_man": "workspace_assistant",
+      "hocon": "./workspace_assistant.network.json",
+      "description": "Ask about demonstration office furniture, stock, bulk pricing (excl. GST) and delivery from Hyderabad — or build your quotation.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "Find an in-stock ergonomic chair under ₹20,000.",
+        "Show specifications, warranty and bulk tiers for WS-DESK-001.",
+        "Add 2 × WS-CHAIR-003 to my quotation.",
+        "Calculate a quotation for 10 × WS-DESK-002 and 4 × WS-STOR-001 to Telangana & neighbouring states — availability, delivery estimate and total excl. GST?",
+        "What would delivery cost and how long would it take for 2 × WS-STOR-003 to the Rest of India?",
+        "Place a purchase order and take payment for these items."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "workspace_assistant",
+    "front_man": "workspace_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#6b21a8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "workspace_assistant",
+        "front_man": "workspace_assistant",
+        "aliases": ["workspace_assistant"],
+        "url": "workspace_assistant"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workspace_state",
+      "search_products",
+      "get_product_details",
+      "check_availability",
+      "calculate_bulk_quotation",
+      "estimate_delivery",
+      "add_to_quote",
+      "set_quote_quantity",
+      "set_delivery_zone"
+    ]
+  }
+}

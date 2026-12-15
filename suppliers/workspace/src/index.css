@@ -1,0 +1,48 @@
+/* WorkSpace base styles. Component styles live in App.css under .ws- classes
+   so global rules stay minimal (also eases future assistant mounting). */
+
+:root {
+  --ws-ink: #17212d;
+  --ws-muted: #546576;
+  --ws-bg: #f6f4f0;
+  --ws-surface: #ffffff;
+  --ws-border: #ddd6ca;
+  --ws-accent: #6b21a8;
+  --ws-accent-dark: #4c1d95;
+  --ws-accent-soft: #f3e8ff;
+  --ws-navy: #14212f;
+  --ws-ok: #166534;
+  --ws-warn: #9a6700;
+  --ws-bad: #b42318;
+  --ws-radius: 14px;
+  --ws-shadow: 0 10px 28px rgba(23, 33, 45, 0.08);
+
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ws-ink);
+  background: var(--ws-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
