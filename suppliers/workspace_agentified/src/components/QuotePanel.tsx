@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { DELIVERY_ZONES, GST_NOTICE } from "../data/company.js";
-import { formatInr } from "../domain/pricing.js";
+import { formatInr, parseQuantityInput } from "../domain/pricing.js";
 import type { DeliveryZoneId, WorkspaceState } from "../domain/types.js";
 
 interface QuotePanelProps {
@@ -29,9 +29,15 @@ function QuantityEditor({
 
   const commit = () => {
     if (text === null) return;
-    const parsed = Number.parseInt(text, 10);
+    const parsed = parseQuantityInput(text);
     setText(null);
-    if (!Number.isNaN(parsed) && parsed !== quantity) {
+    if (parsed === null) {
+      // Invalid format: surface the service refusal (existing banner). NaN
+      // can never reach the explicit-zero removal branch or a valid quantity.
+      onSetQuantity(productId, Number.NaN);
+      return;
+    }
+    if (parsed !== quantity) {
       onSetQuantity(productId, parsed);
     }
   };

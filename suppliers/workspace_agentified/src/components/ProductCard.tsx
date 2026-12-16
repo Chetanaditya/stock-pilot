@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { availabilityFor } from "../domain/availability.js";
-import { formatInr } from "../domain/pricing.js";
+import { formatInr, parseQuantityInput } from "../domain/pricing.js";
 import type { Product } from "../domain/types.js";
 import { categoryLabel } from "../domain/search.js";
 
@@ -21,8 +21,10 @@ export function ProductCard({ product, onViewDetails, onAddToQuote }: ProductCar
     .join("");
 
   const handleAdd = () => {
-    const quantity = Number.parseInt(quantityText, 10);
-    onAddToQuote(product.id, Number.isNaN(quantity) ? 0 : quantity);
+    // Invalid formats become NaN so the service refuses them with feedback,
+    // instead of truncating (e.g. 2.5) or falling back to 0.
+    const quantity = parseQuantityInput(quantityText);
+    onAddToQuote(product.id, quantity ?? Number.NaN);
   };
 
   return (

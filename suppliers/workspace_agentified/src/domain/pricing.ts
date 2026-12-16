@@ -14,6 +14,19 @@ export function isValidQuantity(quantity: number): boolean {
   );
 }
 
+/**
+ * Strictly parse a quantity input field as a plain (unsigned) integer.
+ * Returns the exact integer value (which may be 0 or out of range, for the
+ * caller/service to handle) or null for empty, fractional, signed,
+ * scientific-notation or otherwise malformed text. Never truncates.
+ */
+export function parseQuantityInput(text: string): number | null {
+  const trimmed = text.trim();
+  if (!/^[0-9]+$/.test(trimmed)) return null;
+  const value = Number(trimmed);
+  return Number.isFinite(value) ? value : null;
+}
+
 /** The tier with the largest `minQuantity` that is <= quantity, or null. */
 export function applicableTier(product: Product, quantity: number): PriceTier | null {
   let best: PriceTier | null = null;
