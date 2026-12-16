@@ -110,6 +110,33 @@
   color: #fff;
 }
 
+.ws-nav a.ws-nav-assistant {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--ws-accent);
+  color: #fff;
+  font-weight: 700;
+  padding: 0.55rem 1rem;
+  box-shadow: 0 2px 10px rgba(107, 33, 168, 0.45);
+}
+
+.ws-nav a.ws-nav-assistant:hover {
+  background: var(--ws-accent-dark);
+  color: #fff;
+}
+
+.ws-nav a.ws-nav-assistant:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.ws-nav-assistant svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+
 .ws-demo-banner {
   margin: 0;
   text-align: center;
@@ -920,6 +947,11 @@
 }
 
 @media (max-width: 720px) {
+  /* ID+class specificity beats the later base .assistant rule below. */
+  #assistant.assistant {
+    scroll-margin-top: 19rem;
+  }
+
   .ws-header-inner {
     justify-content: center;
     text-align: center;
@@ -990,7 +1022,7 @@
    WorkSpace palette (--ns-primary/--ns-accent: #6b21a8, dark enough for
    white text). Keep the runtime's body>dialog rules away from the
    product-detail dialog (.ws-dialog). */
-.assistant { margin-top: 0; padding-block: 2.2rem; }
+.assistant { margin-top: 0; padding-block: 2.2rem; scroll-margin-top: 7rem; }
 
 #agent-app {
   --ns-font: system-ui, sans-serif;
