@@ -82,6 +82,28 @@ function QuantityEditor({
   );
 }
 
+/** Explicit availability wording for a quotation line: what is available now,
+ * what remains, and the estimated replenishment time (never invented). */
+function availabilityText(
+  quantity: number,
+  availability: WorkspaceState["lines"][number]["availability"],
+): string {
+  const { label, availableQuantity, fulfilment, leadTimeDays } = availability;
+  if (fulfilment === "full") return label.toLowerCase();
+  const immediate = Math.min(quantity, availableQuantity);
+  const remaining = quantity - immediate;
+  const estimate =
+    leadTimeDays > 0
+      ? ` in ~${leadTimeDays} ${leadTimeDays === 1 ? "day" : "days"} (estimate)`
+      : " · replenishment estimate unavailable";
+  if (fulfilment === "partial") {
+    return `partially in stock · ${immediate} available now · remaining ${remaining}${estimate}`;
+  }
+  return availableQuantity > 0
+    ? `on backorder · ${immediate} in stock now · remaining ${remaining}${estimate}`
+    : `on backorder · none in stock now · ${quantity}${estimate}`;
+}
+
 export function QuotePanel({
   state,
   onSetQuantity,
@@ -127,9 +149,7 @@ export function QuotePanel({
                       </>
                     )}
                     {" · "}
-                    {line.availability.label.toLowerCase()}
-                    {line.availability.fulfilment !== "full" &&
-                      ` · balance ~${line.availability.leadTimeDays} days`}
+                    {availabilityText(line.quantity, line.availability)}
                   </p>
                 </div>
                 <QuantityEditor
