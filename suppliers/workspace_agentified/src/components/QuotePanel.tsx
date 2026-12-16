@@ -22,15 +22,18 @@ function QuantityEditor({
   quantity: number;
   onSetQuantity: (productId: string, quantity: number) => void;
 }) {
-  const [text, setText] = useState(String(quantity));
+  // Transient edit text only; null means "not editing", so the input displays
+  // the quantity prop (quotation state) directly and stays in sync with
+  // stepper, manual and agent-driven updates.
+  const [text, setText] = useState<string | null>(null);
 
   const commit = () => {
+    if (text === null) return;
     const parsed = Number.parseInt(text, 10);
-    if (Number.isNaN(parsed) || parsed === quantity) {
-      setText(String(quantity));
-      return;
+    setText(null);
+    if (!Number.isNaN(parsed) && parsed !== quantity) {
+      onSetQuantity(productId, parsed);
     }
-    onSetQuantity(productId, parsed);
   };
 
   return (
@@ -39,7 +42,10 @@ function QuantityEditor({
         type="button"
         className="ws-stepper"
         aria-label={`Decrease quantity of ${name}`}
-        onClick={() => onSetQuantity(productId, quantity - 1)}
+        onClick={() => {
+          setText(null);
+          onSetQuantity(productId, quantity - 1);
+        }}
       >
         −
       </button>
@@ -53,7 +59,7 @@ function QuantityEditor({
         min={0}
         max={500}
         step={1}
-        value={text}
+        value={text ?? String(quantity)}
         onChange={(event) => setText(event.target.value)}
         onBlur={commit}
         onKeyDown={(event) => {
@@ -65,7 +71,10 @@ function QuantityEditor({
         type="button"
         className="ws-stepper"
         aria-label={`Increase quantity of ${name}`}
-        onClick={() => onSetQuantity(productId, quantity + 1)}
+        onClick={() => {
+          setText(null);
+          onSetQuantity(productId, quantity + 1);
+        }}
       >
         +
       </button>
