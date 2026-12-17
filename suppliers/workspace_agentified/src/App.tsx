@@ -8,7 +8,7 @@ import { CATEGORIES } from "./data/catalog.js";
 import { COMPANY, DELIVERY_ZONES, DEMO_NOTICE, GST_NOTICE } from "./data/company.js";
 import { workspaceService } from "./domain/service.js";
 import { catalogFinishes, searchProducts } from "./domain/search.js";
-import type { DeliveryZoneId, EnquiryInput, SearchCriteria } from "./domain/types.js";
+import type { DeliveryZoneId, EnquiryInput, OpResult, QuoteTotals, SearchCriteria } from "./domain/types.js";
 import "./App.css";
 
 const DEFAULT_CRITERIA: SearchCriteria = {
@@ -48,13 +48,14 @@ export default function App() {
   const productName = (productId: string) =>
     state.products.find((p) => p.id === productId)?.name ?? productId;
 
-  const handleAddToQuote = (productId: string, quantity: number) => {
+  const handleAddToQuote = (productId: string, quantity: number): OpResult<QuoteTotals> => {
     const result = workspaceService.addLine(productId, quantity);
     setStatusMessage(
       result.ok
         ? `Added ${quantity} × ${productName(productId)} to your quotation.`
         : result.reason,
     );
+    return result;
   };
 
   const handleSetQuantity = (productId: string, quantity: number) => {

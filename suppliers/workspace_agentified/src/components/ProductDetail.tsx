@@ -3,17 +3,21 @@ import { GST_NOTICE } from "../data/company.js";
 import { availabilityFor } from "../domain/availability.js";
 import { formatInr, parseQuantityInput, unitPriceInr } from "../domain/pricing.js";
 import { categoryLabel } from "../domain/search.js";
-import type { Product } from "../domain/types.js";
+import type { OpResult, Product, QuoteTotals } from "../domain/types.js";
 
 interface ProductDetailProps {
   product: Product;
   onClose: () => void;
-  onAddToQuote: (productId: string, quantity: number) => void;
+  onAddToQuote: (productId: string, quantity: number) => OpResult<QuoteTotals>;
 }
+
+const DETAIL_QTY_ERROR_ID = "err-detail-qty";
 
 export function ProductDetail({ product, onClose, onAddToQuote }: ProductDetailProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const qtyRef = useRef<HTMLInputElement>(null);
   const [quantityText, setQuantityText] = useState("1");
+  const [error, setError] = useState<string | null>(null);
   const availability = availabilityFor(product);
 
   useEffect(() => {
@@ -23,10 +27,15 @@ export function ProductDetail({ product, onClose, onAddToQuote }: ProductDetailP
   }, []);
 
   const handleAdd = () => {
-    // Invalid formats become NaN so the service refuses them with feedback,
-    // instead of truncating (e.g. 2.5) or falling back to 0.
+    // Clear any stale error before attempting a new addition.
+    setError(null);
     const quantity = parseQuantityInput(quantityText);
-    onAddToQuote(product.id, quantity ?? Number.NaN);
+    const result = onAddToQuote(product.id, quantity ?? Number.NaN);
+    if (!result.ok) {
+      setError(result.reason);
+      qtyRef.current?.focus({ preventScroll: false });
+      return;
+    }
   };
 
   return (
@@ -130,6 +139,7 @@ export function ProductDetail({ product, onClose, onAddToQuote }: ProductDetailP
           Quantity
         </label>
         <input
+          ref={qtyRef}
           id="ws-detail-qty"
           className="ws-qty-input"
           type="number"
@@ -137,9 +147,19 @@ export function ProductDetail({ product, onClose, onAddToQuote }: ProductDetailP
           max={500}
           step={1}
           value={quantityText}
-          onChange={(event) => setQuantityText(event.target.value)}
+          onChange={(event) => {
+            setQuantityText(event.target.value);
+            setError(null);
+          }}
           inputMode="numeric"
+          aria-invalid={error !== null}
+          aria-describedby={error !== null ? DETAIL_QTY_ERROR_ID : undefined}
         />
+        {error !== null && (
+          <p id={DETAIL_QTY_ERROR_ID} className="ws-field-error" role="alert">
+            {error}
+          </p>
+        )}
         <button type="button" className="ws-btn ws-btn-primary" onClick={handleAdd}>
           Add to quotation
         </button>
