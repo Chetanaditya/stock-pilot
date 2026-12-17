@@ -23,9 +23,18 @@ export function availabilityFor(product: Product, quantity?: number): Availabili
     }
   }
 
+  // With a requested quantity, the label reflects fulfilment of that quantity;
+  // without one it stays the product-level stock status.
+  const label =
+    quantity !== undefined && fulfilment === "partial"
+      ? "Partially in stock"
+      : quantity !== undefined && fulfilment === "backorder"
+        ? "On backorder"
+        : LABELS[status];
+
   return {
     status,
-    label: LABELS[status],
+    label,
     availableQuantity: Math.max(0, stock),
     fulfilment,
     leadTimeDays: fulfilment === "full" ? 0 : product.leadTimeDays,

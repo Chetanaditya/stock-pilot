@@ -1,0 +1,13 @@
+# Netlify monorepo configuration for the agentified WorkSpace site.
+# Netlify settings: Base Directory unset (repository root),
+# Package Directory = suppliers/workspace_agentified.
+# The build command therefore starts at the repository root and
+# cds into the package directory before running the app build.
+# Publish directory is relative to the repository root.
+
+[build]
+command = "cd suppliers/workspace_agentified && npm ci && npm run build && node scripts/assemble.mjs && node ../../.opencode/skills/agentify-website/scripts/build_network.mjs dist/workspace_assistant.hocon --manifest dist/agent-manifest.json"
+publish = "suppliers/workspace_agentified/dist"
+
+[build.environment]
+NODE_VERSION = "24"

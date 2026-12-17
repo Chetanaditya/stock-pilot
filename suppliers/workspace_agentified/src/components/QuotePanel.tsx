@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { DELIVERY_ZONES, GST_NOTICE } from "../data/company.js";
-import { formatInr } from "../domain/pricing.js";
+import { formatInr, parseQuantityInput } from "../domain/pricing.js";
 import type { DeliveryZoneId, WorkspaceState } from "../domain/types.js";
 
 interface QuotePanelProps {
@@ -22,15 +22,24 @@ function QuantityEditor({
   quantity: number;
   onSetQuantity: (productId: string, quantity: number) => void;
 }) {
-  const [text, setText] = useState(String(quantity));
+  // Transient edit text only; null means "not editing", so the input displays
+  // the quantity prop (quotation state) directly and stays in sync with
+  // stepper, manual and agent-driven updates.
+  const [text, setText] = useState<string | null>(null);
 
   const commit = () => {
-    const parsed = Number.parseInt(text, 10);
-    if (Number.isNaN(parsed) || parsed === quantity) {
-      setText(String(quantity));
+    if (text === null) return;
+    const parsed = parseQuantityInput(text);
+    setText(null);
+    if (parsed === null) {
+      // Invalid format: surface the service refusal (existing banner). NaN
+      // can never reach the explicit-zero removal branch or a valid quantity.
+      onSetQuantity(productId, Number.NaN);
       return;
     }
-    onSetQuantity(productId, parsed);
+    if (parsed !== quantity) {
+      onSetQuantity(productId, parsed);
+    }
   };
 
   return (
@@ -39,7 +48,10 @@ function QuantityEditor({
         type="button"
         className="ws-stepper"
         aria-label={`Decrease quantity of ${name}`}
-        onClick={() => onSetQuantity(productId, quantity - 1)}
+        onClick={() => {
+          setText(null);
+          onSetQuantity(productId, quantity - 1);
+        }}
       >
         −
       </button>
@@ -53,7 +65,7 @@ function QuantityEditor({
         min={0}
         max={500}
         step={1}
-        value={text}
+        value={text ?? String(quantity)}
         onChange={(event) => setText(event.target.value)}
         onBlur={commit}
         onKeyDown={(event) => {
@@ -65,12 +77,37 @@ function QuantityEditor({
         type="button"
         className="ws-stepper"
         aria-label={`Increase quantity of ${name}`}
-        onClick={() => onSetQuantity(productId, quantity + 1)}
+        onClick={() => {
+          setText(null);
+          onSetQuantity(productId, quantity + 1);
+        }}
       >
         +
       </button>
     </div>
   );
+}
+
+/** Explicit availability wording for a quotation line: what is available now,
+ * what remains, and the estimated replenishment time (never invented). */
+function availabilityText(
+  quantity: number,
+  availability: WorkspaceState["lines"][number]["availability"],
+): string {
+  const { label, availableQuantity, fulfilment, leadTimeDays } = availability;
+  if (fulfilment === "full") return label.toLowerCase();
+  const immediate = Math.min(quantity, availableQuantity);
+  const remaining = quantity - immediate;
+  const estimate =
+    leadTimeDays > 0
+      ? ` in ~${leadTimeDays} ${leadTimeDays === 1 ? "day" : "days"} (estimate)`
+      : " · replenishment estimate unavailable";
+  if (fulfilment === "partial") {
+    return `partially in stock · ${immediate} available now · remaining ${remaining}${estimate}`;
+  }
+  return availableQuantity > 0
+    ? `on backorder · ${immediate} in stock now · remaining ${remaining}${estimate}`
+    : `on backorder · none in stock now · ${quantity}${estimate}`;
 }
 
 export function QuotePanel({
@@ -118,9 +155,7 @@ export function QuotePanel({
                       </>
                     )}
                     {" · "}
-                    {line.availability.label.toLowerCase()}
-                    {line.availability.fulfilment !== "full" &&
-                      ` · balance ~${line.availability.leadTimeDays} days`}
+                    {availabilityText(line.quantity, line.availability)}
                   </p>
                 </div>
                 <QuantityEditor

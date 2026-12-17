@@ -8,7 +8,7 @@ import { CATEGORIES } from "./data/catalog.js";
 import { COMPANY, DELIVERY_ZONES, DEMO_NOTICE, GST_NOTICE } from "./data/company.js";
 import { workspaceService } from "./domain/service.js";
 import { catalogFinishes, searchProducts } from "./domain/search.js";
-import type { DeliveryZoneId, EnquiryInput, SearchCriteria } from "./domain/types.js";
+import type { DeliveryZoneId, EnquiryInput, OpResult, QuoteTotals, SearchCriteria } from "./domain/types.js";
 import "./App.css";
 
 const DEFAULT_CRITERIA: SearchCriteria = {
@@ -48,13 +48,14 @@ export default function App() {
   const productName = (productId: string) =>
     state.products.find((p) => p.id === productId)?.name ?? productId;
 
-  const handleAddToQuote = (productId: string, quantity: number) => {
+  const handleAddToQuote = (productId: string, quantity: number): OpResult<QuoteTotals> => {
     const result = workspaceService.addLine(productId, quantity);
     setStatusMessage(
       result.ok
         ? `Added ${quantity} × ${productName(productId)} to your quotation.`
         : result.reason,
     );
+    return result;
   };
 
   const handleSetQuantity = (productId: string, quantity: number) => {
@@ -107,6 +108,36 @@ export default function App() {
             <a href="#quotation">Quotation ({state.totals.totalQuantity})</a>
             <a href="#enquiry">Enquiry draft</a>
             <a href="#delivery">Delivery</a>
+            <a
+              className="ws-nav-assistant"
+              href="#assistant"
+              onClick={() => {
+                // Enhance the native anchor jump by focusing the assistant chat
+                // input (the convention site.js uses), without re-booting it.
+                window.setTimeout(() => {
+                  const input = document.querySelector<HTMLInputElement>("#ns-input");
+                  if (input === null) return;
+                  const rect = input.getBoundingClientRect();
+                  const alreadyVisible =
+                    rect.top >= 0 && rect.bottom <= window.innerHeight;
+                  input.focus({ preventScroll: alreadyVisible });
+                }, 0);
+              }}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              Ask WorkSpace
+            </a>
           </nav>
         </div>
         <p className="ws-demo-banner" role="note">
