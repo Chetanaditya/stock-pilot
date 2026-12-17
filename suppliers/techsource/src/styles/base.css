@@ -1,0 +1,48 @@
+@import './tokens.css';
+
+body { margin: 0; }
+.ts-shell {
+  min-height: 100svh;
+  font: 1rem/1.6 var(--ts-font);
+  background: var(--ts-white);
+  color: var(--ts-navy);
+  overflow-wrap: anywhere;
+}
+.ts-shell :focus-visible { outline: 3px solid var(--ts-blue); outline-offset: 4px; }
+.ts-header { background: var(--ts-navy); color: var(--ts-white); }
+.ts-brand, .ts-main {
+  max-width: var(--ts-width);
+  padding-inline: var(--ts-gutter);
+  margin-inline: auto;
+}
+.ts-brand {
+  display: flex;
+  align-items: center;
+  gap: calc(1.5 * var(--ts-space));
+  padding-block: calc(3 * var(--ts-space));
+  font-weight: 750;
+  font-size: 1.4rem;
+  letter-spacing: -0.04em;
+}
+.ts-main { padding-block: clamp(3rem, 12vh, 9rem); color: var(--ts-muted); }
+.ts-label {
+  color: var(--ts-blue);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ts-main h1 {
+  color: var(--ts-navy);
+  max-width: 22ch;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin-block: 0.4em;
+}
+.ts-main [role="status"] {
+  border-top: 1px solid var(--ts-grey);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  font-variant-numeric: tabular-nums;
+}
