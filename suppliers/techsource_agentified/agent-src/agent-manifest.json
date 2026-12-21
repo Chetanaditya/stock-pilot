@@ -1,0 +1,82 @@
+{
+  "brand": "TechSource Assistant",
+  "networks": [
+    {
+      "name": "techsource_assistant",
+      "front_man": "techsource_assistant",
+      "hocon": "./techsource_assistant.network.json",
+      "description": "Ask about demonstration IT equipment, stock, recorded compatibility, quotation pricing (excl. GST) and delivery — or build your quotation.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "Find an in-stock 16GB laptop under ₹60,000.",
+        "Show specifications, warranty and ordering terms for TS-PER-001.",
+        "Is Air14-A compatible with Core8, and with View22?",
+        "Add 10 × TS-PER-001 to my quotation and price it for metro delivery.",
+        "What would delivery cost and how long would it take for 2 × TS-DOC-001 to national?",
+        "Place a purchase order and take payment for these items."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "techsource_assistant",
+    "front_man": "techsource_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1456ef"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "techsource_assistant",
+        "front_man": "techsource_assistant",
+        "aliases": ["techsource_assistant"],
+        "url": "techsource_assistant"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_techsource_state",
+      "search_products",
+      "get_product_details",
+      "check_availability",
+      "compare_products",
+      "check_compatibility",
+      "calculate_quotation",
+      "estimate_delivery",
+      "add_to_quote",
+      "set_quote_quantity",
+      "set_delivery_zone"
+    ]
+  }
+}

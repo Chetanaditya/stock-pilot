@@ -1,0 +1,12 @@
+.ts-shell {
+  --ts-navy: #0a1932;
+  --ts-blue: #1456ef;
+  --ts-white: #f8fbff;
+  --ts-grey: #e0e7f1;
+  --ts-muted: #41536b;
+  --ts-font: system-ui, sans-serif;
+  --ts-space: 0.5rem;
+  --ts-gutter: clamp(1rem, 5vw, 5rem);
+  --ts-radius: 0.75rem;
+  --ts-width: 76rem;
+}
