@@ -1,0 +1,15 @@
+# Netlify monorepo configuration for the agentified TechSource site.
+# Netlify settings: Base Directory unset (repository root),
+# Package Directory = suppliers/techsource_agentified.
+# The build command therefore starts at the repository root and
+# cds into the package directory before running the app build.
+# Publish directory is relative to the repository root.
+# NOTE: deployment is outside the current phase; this file only
+# mirrors the established WorkSpace pattern for later use.
+
+[build]
+command = "cd suppliers/techsource_agentified && npm ci && npm run build && node scripts/assemble.mjs && node ../../.opencode/skills/agentify-website/scripts/build_network.mjs dist/techsource_assistant.hocon --manifest dist/agent-manifest.json"
+publish = "suppliers/techsource_agentified/dist"
+
+[build.environment]
+NODE_VERSION = "24"
