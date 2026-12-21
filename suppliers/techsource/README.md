@@ -1,6 +1,6 @@
 # TechSource
 
-Phase 2 includes a fictional 50-SKU catalogue and a framework-independent procurement engine. The unchanged development preview shows the brand and a read-only quotation line count. No storefront ordering controls, external orders, real offers or agent connections are enabled.
+TechSource is a standalone demonstration storefront for 50 fictional IT configurations across nine equipment categories. Search and filter the catalogue, compare two configurations, check equipment compatibility and build an INR quotation with pack-aware quantities and delivery estimates. The quotation draft persists in browser storage when available. The corporate enquiry form validates locally and discards contact details when closed.
 
 ## Local development
 
