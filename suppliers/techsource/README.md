@@ -1,6 +1,6 @@
 # TechSource
 
-Phase 1 foundation for an independent B2B electronics and IT equipment supplier. The development preview shows the brand and a read-only quotation line count. It contains no offers or ordering workflow.
+Phase 2 includes a fictional 50-SKU catalogue and a framework-independent procurement engine. The unchanged development preview shows the brand and a read-only quotation line count. No storefront ordering controls, external orders, real offers or agent connections are enabled.
 
 ## Local development
 
