@@ -24,6 +24,7 @@ small {display:block;color:var(--ts-muted);font-size:.82rem}
 .ts-brand img {width:34px;height:34px}
 .ts-bar nav {gap:clamp(.6rem,2vw,2rem)}
 .ts-bar nav button,.ts-bar nav a {border:0;background:none;font-size:.91rem;font-weight:600;padding:.65rem .1rem}
+.ts-brand,.ts-bar nav a,.ts-bar nav button,.ts-quote-button {white-space:nowrap}
 .ts-quote-button,.ts-primary {color:white;background:var(--ts-blue);border-color:var(--ts-blue)}
 .ts-primary:hover,.ts-quote-button:hover {color:white;background:#0c42c6}
 .ts-quote-button b {background:white;color:#163e9b;padding:.12rem .45rem;border-radius:4px;margin-left:.3rem}
@@ -107,6 +108,7 @@ th,td {text-align:left;padding:.55rem;border:1px solid var(--ts-grey)}
 th {background:var(--ts-white)}
 .ts-result h3 {text-transform:capitalize}
 @media(max-width:1100px){.ts-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:800px){.ts-bar{flex-wrap:wrap;gap:.1rem;padding-top:.7rem}.ts-bar nav{order:3;width:100%;justify-content:space-between}.ts-hero-grid{gap:1rem}.ts-hero-art .ts-equipment{width:100%}.ts-hero-art span{font-size:.58rem}.ts-catalogue{grid-template-columns:175px minmax(0,1fr)}}
+@media(max-width:1024px){.ts-bar{flex-wrap:wrap;gap:.1rem;padding-top:.7rem}.ts-bar nav{order:3;width:100%;justify-content:space-between}}
+@media(max-width:800px){.ts-hero-grid{gap:1rem}.ts-hero-art .ts-equipment{width:100%}.ts-hero-art span{font-size:.58rem}.ts-catalogue{grid-template-columns:175px minmax(0,1fr)}}
 @media(max-width:680px){.ts-wrap{width:92%}.ts-hero-grid{display:block;min-height:0}.ts-hero-art{display:none}.ts-hero-grid>div:first-child{padding:1.8rem 0}.ts-catalogue{display:block;padding-top:1rem}.ts-filter-toggle{display:block;margin-bottom:1rem;width:100%}aside{display:none;border:1px solid var(--ts-grey);padding:.8rem;margin-bottom:1rem}aside.ts-open{display:block}.ts-cards{gap:.65rem}.ts-card-body{padding:.75rem}.ts-card-foot{flex-wrap:wrap}.ts-list-head{align-items:start}.ts-sort{flex-direction:column;gap:0;align-items:start}.ts-sort select{max-width:9rem;font-size:.82rem}.ts-bar nav{flex-wrap:wrap;gap:0 .5rem}.ts-bar nav button,.ts-bar nav a{font-size:.79rem}.ts-pair{grid-template-columns:1fr}footer{flex-wrap:wrap}.ts-modal-body{padding:1rem}.ts-modal-head{padding:.8rem 1rem}}
 @media(max-width:420px){.ts-cards{grid-template-columns:1fr}.ts-art .ts-equipment{height:145px}.ts-brand{font-size:1.35rem}.ts-quote-button{font-size:.84rem}}
