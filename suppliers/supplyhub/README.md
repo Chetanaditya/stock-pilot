@@ -1,6 +1,6 @@
 # SupplyHub
 
-Independent fictional office supplies demonstration. Phase 1B includes a small React shell and a procurement service. All monetary amounts are INR excluding GST. Stock is illustrative. No purchases, reservations, transmissions or automatic replenishment occur.
+Independent fictional office supplies demonstration. The React storefront supports catalogue search, technical filters, product details, adding packs and viewing a draft summary. All monetary amounts are INR excluding GST. Stock is illustrative. No purchases, reservations, transmissions or automatic replenishment occur.
 
 ## Local development
 
@@ -26,4 +26,8 @@ Malformed, incompatible or duplicate-line drafts are left untouched. An invalid 
 
 After independent acceptance, inventory capabilities and seek separate approval before making a sibling agentified copy. Keep the original and official runtime intact. Wrap service operations in schema-validated adapters. Use the page singleton only for local interactions. Never send form data, saved drafts or browser credentials to a partner. Potential public reads include catalogue, conversions, demonstration availability, pricing, demand scenarios and stateless quotes with explicit arguments. Use fresh memory instances and explicit caller authorization. No assistant, bridge, permissions, hosting configuration or orchestrator is included.
 
-Full purchasing UI, imagery, interaction testing, focus restoration and responsive storefront acceptance are deferred.
+## Catalogue assets and scope
+
+The 55 WebP assets in public/images were generated for SupplyHub. Each SH-prefixed file corresponds to its SKU. The six category codes identify group photographs and hero.webp is the editorial still life. These synthetic images show representative samples. Use the text specifications for counts, sizes and weights. Product photography was generated in category sheets, separated and encoded locally. No external image hosts are used.
+
+Manrope and Inter variable fonts are bundled from Fontsource packages. See the accompanying font licenses in public/licenses. Header navigation wraps to accommodate additional destinations in later phases. The consumption planner, quotation editing, delivery and enquiry interfaces remain deferred.

@@ -22,13 +22,20 @@ export function discountPaise(gross:number,bps:number) {
   return success(Math.floor((gross*bps+5000)/10000))
 }
 
+export function tiers(p:Product) {
+  return [[0,0],[1,500],[3,1000],[6,1500]].map(([cases=0,discountBps=0])=>({
+    cases, discountBps, packs: Math.max(1,cases*p.packsPerCase)
+  }))
+}
+
 export function price(p:Product,input:unknown) {
   const parsed = parsePacks(input)
   if (!parsed.ok) return parsed
   const quantityPacks = parsed.data
   const cases = Math.floor(quantityPacks/p.packsPerCase)
-  const discountBps = cases >= 6 ? 1500 : cases >= 3 ? 1000 : cases >= 1 ? 500 : 0
-  const next = [1,3,6].find(threshold => threshold > cases)
+  const bands = tiers(p)
+  const discountBps = bands.findLast(band=>cases >= band.cases)!.discountBps
+  const next = bands.find(band=>band.cases > cases)?.cases
   const grossPaise = quantityPacks*p.packPaise
   const discount = discountPaise(grossPaise,discountBps)
   if (!discount.ok) return discount
