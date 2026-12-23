@@ -1,6 +1,8 @@
 # Consumption planning
 
-These assumptions are fictional planning inputs, not measured benchmarks. Supply the participating population or activity count. Use whole product units, including ml or g. All profiles can override their rate using units per group of per events. Neither estimates nor catalogue stock verify the buyer's physical inventory.
+These assumptions are fictional planning inputs, not measured benchmarks. Supply the participating population or activity count. Use whole product units, including ml or g. All profiles can override their rate using units per group of events. Neither estimates nor catalogue stock verify the buyer's physical inventory.
+
+The storefront requests monthly counts for servings, shipments and direct requirements. It sets monthlyActivity to true so these counts are multiplied by the selected months before applying usage and safety stock. The table below describes the service defaults when that flag is omitted. Working days apply only to employee-day and bin-day profiles.
 
 | Basis | Event count | Default rates |
 |---|---|---|

@@ -1,6 +1,6 @@
 import { details, facets, search } from './catalogue.ts'
 import { estimate, type Plan } from './consumption.ts'
-import { validateEnquiry } from './enquiry.ts'
+import { enquiryErrors, validateEnquiry } from './enquiry.ts'
 import { availability, convert, parsePacks, price, tiers } from './pricing.ts'
 import { quantityField, type Edit } from './quantityField.ts'
 import { calculateQuotation, isZone, type Line, type Zone } from './quotation.ts'
@@ -64,7 +64,7 @@ export function createService(storage?:StorageAdapter) {
       listeners.add(listener)
       return ()=>{listeners.delete(listener)}
     },
-    search,facets,details,calculateQuotation,tiers,
+    search,facets,details,calculateQuotation,tiers,enquiryErrors,
     quantityField(sku:string,mode:'add'|'edit',edit:Edit|null=null) {
       const item = details(sku)
       return item.ok ? success(quantityField(current,sku,mode,edit)) : item

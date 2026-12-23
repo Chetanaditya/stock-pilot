@@ -9,9 +9,10 @@ export interface Plan {
   per?:number
   safetyPercent?:number
   existingUnits?:number
+  monthlyActivity?:boolean
 }
 
-// Counts for servings, shipments and direct demand cover the entire period.
+// Activity counts cover the period unless explicitly entered as monthly rates.
 export function estimate(p:Product, plan:Plan) {
   if (!plan || typeof plan !== 'object') return fail('INVALID_CONSUMPTION_INPUT','Supply a demand plan.')
   const {count,months=1,days=22,units=p.profile.units,per=p.profile.per,
@@ -22,9 +23,10 @@ export function estimate(p:Product, plan:Plan) {
   if (!integer(count,1,100000) || !integer(months,1,12) || !integer(days,1,31) ||
       !integer(units,1,10000) || !integer(per,1,10000) || !integer(safetyPercent,0,100) ||
       !integer(existingUnits,0,1_000_000_000) || (!daily && days !== 22) ||
-      (!daily && !monthly && months !== 1))
+      (plan.monthlyActivity !== undefined && typeof plan.monthlyActivity !== 'boolean') ||
+      (!daily && !monthly && !plan.monthlyActivity && months !== 1))
     return fail('INVALID_CONSUMPTION_INPUT','Check whole counts, period, stock, rate and safety percentage.')
-  const events = count * (monthly || daily ? months : 1) * (daily ? days : 1)
+  const events = count * (monthly || daily || plan.monthlyActivity ? months : 1) * (daily ? days : 1)
   const numerator = events*units
   const bufferedUnits = Math.ceil(numerator*(100+safetyPercent)/(100*per))
   const netUnits = Math.max(0,bufferedUnits-existingUnits)
@@ -32,7 +34,7 @@ export function estimate(p:Product, plan:Plan) {
   const pricing = packs && packs <= MAX_PACKS ? price(p,packs) : null
   if (pricing && !pricing.ok) return pricing
   return success({...money,sku:p.sku,unit:p.unit,estimated:true,
-    assumptions:{basis,count,months,days,units,per,safetyPercent,existingUnits},
+    assumptions:{basis,count,months,days,units,per,safetyPercent,existingUnits,monthlyActivity:plan.monthlyActivity ?? false},
     baseDemand:{numerator,denominator:per},bufferedUnits,netUnits,packs,
     cases:Math.floor(packs/p.packsPerCase),loosePacks:packs%p.packsPerCase,
     surplusUnits:packs*p.unitsPerPack-netUnits,requiresBulkEnquiry:packs > MAX_PACKS,

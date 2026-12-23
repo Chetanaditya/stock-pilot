@@ -30,4 +30,12 @@ After independent acceptance, inventory capabilities and seek separate approval 
 
 The 55 WebP assets in public/images were generated for SupplyHub. Each SH-prefixed file corresponds to its SKU. The six category codes identify group photographs and hero.webp is the editorial still life. These synthetic images show representative samples. Use the text specifications for counts, sizes and weights. Product photography was generated in category sheets, separated and encoded locally. No external image hosts are used.
 
-Manrope and Inter variable fonts are bundled from Fontsource packages. See the accompanying font licenses in public/licenses. Header navigation wraps to accommodate additional destinations in later phases. The consumption planner, quotation editing, delivery and enquiry interfaces remain deferred.
+Manrope and Inter variable fonts are bundled from Fontsource packages. See the accompanying font licenses in public/licenses. Header navigation wraps to accommodate additional destinations.
+
+## Procurement workflows
+
+Open Consumption planner to change the product, demand assumptions and usable inventory. Recommendations are incremental. Review the resulting line quantity and confirm before adding packs. The planner shows a standalone estimate and, for an existing line, the combined price after applying the new volume tier.
+
+Quotation edits remain provisional until Update. A revision change while editing requires Reset and review. Remove is explicit. Clearing all lines and the zone requires confirmation. Select a delivery zone to calculate freight and the complete-order estimate. A known price can coexist with unknown delivery timing.
+
+Corporate enquiry checks the current quotation and form locally. It requires a zone and no pending edits. Contact inputs are transient, discarded on closing the dialog and never submitted to an external service. No purchase, reservation or scheduled replenishment occurs.

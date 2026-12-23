@@ -84,18 +84,3 @@ export function Detail({p}:{p:Product}) {
     </div>
   </div>
 }
-
-export function Quote() {
-  const q = shop.getQuotation()
-  return <div className="summary"><h2 id="title">Your quotation</h2>
-    {!q.ok ? <p>{q.reason}</p> : !q.data.lines.length ? <p>No supplies added yet. Choose packs from the catalogue to start a draft.</p> :
-      <><ul>{q.data.lines.map(line=>{
-        const product = shop.details(line.sku)
-        return <li key={line.sku}><span>{product.ok && product.data.name}<small>{line.quantityPacks} packs · {line.discountBps/100}% off</small></span>
-          <strong>{price(line.netPaise)}</strong></li>
-      })}</ul>
-      <p>Bulk savings · {price(q.data.discountPaise)}</p>
-      <h3>Subtotal · {price(q.data.subtotalPaise)} excl. GST</h3>
-      <p className="fine">Merchandise only. Draft quantities do not reserve stock or place an order.</p></>}
-  </div>
-}

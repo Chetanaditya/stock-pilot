@@ -1,0 +1,48 @@
+.top{gap:clamp(12px,2.2vw,38px)}
+.plannerLink{font-weight:650;color:var(--green);font-size:.92rem;min-height:44px}
+.plannerLink:hover{text-decoration:underline}
+.workflow{font-size:.92rem;overflow-wrap:anywhere;padding:0 3px 6px}
+.workflow :is(h2,input,select,textarea,button,summary){scroll-margin-block:60px 12px}
+.workflow p{margin:10px 0}
+.workflow label{display:block;color:var(--pine);font-size:.84rem;font-weight:600;min-width:0}
+.workflow :is(input,textarea,select){display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #afbeb3;background:white;border-radius:5px;color:var(--pine);font:400 1rem/1.4 'Inter Variable',sans-serif}
+.workflow textarea{resize:vertical}
+.workflow [aria-invalid=true]{border-color:#a22b19}
+.fields,.delivery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.estimate,.delivery{padding:18px;background:var(--sage);border-radius:8px;margin:16px 0}
+.estimate p:last-child{margin-bottom:0}
+.flowActions,.lineItem form,.delivery dl div{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.flowActions button,.workflow .clear{min-height:44px}
+.lineItem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;margin:12px 0;padding:16px}
+.lineItem :is(p,form,div[role=status]){grid-column:1/-1;margin:0}
+.lineItem h3{font-size:1.03rem}
+.lineItem form label{display:flex;align-items:center;gap:8px}
+.lineItem input{max-width:74px;margin:0}
+.lineItem .error{font-size:.86rem}
+.lineItem button:last-child{margin-left:auto}
+.delivery{gap:24px}
+.delivery h3{margin-bottom:12px}
+.delivery dl div{justify-content:space-between;padding:7px 0;border-bottom:1px solid #cadaca}
+.delivery dl div:last-child{border:none;font-weight:750;color:var(--pine)}
+.delivery dl div:last-child dt{color:inherit}
+.delivery dd{margin-left:auto}
+.enquiry summary{color:var(--green);font-weight:700;cursor:pointer;font-size:1.1rem;padding-block:12px}
+.enquiry label:last-child{grid-column:1/-1}
+.enquiry .error{font-weight:450}
+@media(max-width:920px){
+  .top{flex-wrap:wrap}
+  .top form{order:3;flex-basis:100%;max-width:none}
+  .plannerLink{margin-left:auto}
+}
+@media(max-width:610px){
+  .fields,.delivery{grid-template-columns:minmax(0,1fr);gap:12px}
+  .top{gap:8px}
+  .top form{flex-basis:100%}
+  .plannerLink{order:4;margin:0 auto;min-height:36px}
+  .workflow .primary{padding-inline:12px}
+  .estimate,.lineItem,.delivery{padding:12px}
+  .lineItem{grid-template-columns:minmax(0,1fr)}
+  .lineItem form{gap:6px}
+  .workflow .clear{padding-inline:6px}
+  .lineItem button:last-child{margin-left:0}
+}

@@ -1,6 +1,9 @@
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import './shop.css'
-import { Buy, Detail, Photo, Quote } from './Products.tsx'
+import { Buy, Detail, Photo } from './Products.tsx'
+import { Planner } from './Planner.tsx'
+import { Quote } from './Quote.tsx'
+import './procurement.css'
 import { groups, label, names, shop } from './shop.ts'
 import type { Product, Category } from './domain/types.ts'
 
@@ -24,15 +27,22 @@ export function App() {
   const [budget,setBudget] = useState('')
   const [availability,setAvailability] = useState('')
   const [sort,setSort] = useState<Sort>('sku')
-  const [product,setProduct] = useState<Product>()
+  const [panel,setPanel] = useState<Product|'planner'|'quote'>()
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLElement|null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
 
-  function show(trigger:HTMLElement,p?:Product) {
+  useLayoutEffect(()=>{
+    const modal = dialog.current
+    if (!panel || !modal) return
+    if (!modal.open) modal.showModal()
+    modal.scrollTop = 0
+    modal.querySelector<HTMLButtonElement>('.dialogTop button')?.focus()
+  },[panel])
+
+  function show(trigger:HTMLElement,p:Product|'planner'|'quote'='quote') {
     opener.current = trigger
-    setProduct(p)
-    dialog.current?.showModal()
+    setPanel(p)
   }
   function clear(group?:Category) {
     setQuery('')
@@ -62,6 +72,7 @@ export function App() {
             value={query} onChange={e=>setQuery(e.target.value)}/>
           <button aria-label="Search catalogue"><Icon name="search"/></button>
         </form>
+        <button className="plannerLink" onClick={e=>show(e.currentTarget,'planner')}>Consumption planner</button>
         <button className="primary quote" onClick={e=>show(e.currentTarget)}><Icon name="quote"/>Quotation
           <span>{state.draft.lines.length}</span></button>
       </div>
@@ -128,11 +139,15 @@ export function App() {
       <footer>SupplyHub · Demonstration storefront <a href="#home">Back to top ↑</a></footer>
     </main>
     <dialog ref={dialog} aria-labelledby="title" onClose={()=>{
-      setProduct(undefined)
+      setPanel(undefined)
       opener.current?.focus({preventScroll:true})
     }}>
       <div className="dialogTop"><button aria-label="Close dialog" onClick={()=>dialog.current?.close()}><Icon name="close"/></button></div>
-      {product ? <Detail key={product.sku} p={product}/> : <Quote/>}
+      {panel && state.persistence!=='saved' && <p className="error" role="alert">
+        {state.persistence==='conflict' ? 'Saved draft changed. Reload before editing.' :
+          'Storage '+state.persistence+'. Changes are temporary and will be lost on reload.'}</p>}
+      {panel==='planner' ? <Planner openQuote={()=>setPanel('quote')}/> :
+        panel==='quote' ? <Quote/> : panel && <Detail key={panel.sku} p={panel}/>}
     </dialog>
   </>
 }
