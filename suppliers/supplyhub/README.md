@@ -1,0 +1,29 @@
+# SupplyHub
+
+Independent fictional office supplies demonstration. Phase 1B includes a small React shell and a procurement service. All monetary amounts are INR excluding GST. Stock is illustrative. No purchases, reservations, transmissions or automatic replenishment occur.
+
+## Local development
+
+Use Node 24.x and npm 12 in this directory. Install from the isolated lockfile with `npm ci`. Run `npm run dev` for the shell, `npm test` for native Node TypeScript tests, `npm run lint` for ESLint and `npm run build` for strict TypeScript checks and Vite output in dist. Use `npm run preview` only after building. Tests are included in tsconfig and live outside the future Agentify tests path.
+
+## Architecture
+
+- src/data/catalog.ts owns 48 products and demonstration fixtures. Frozen product objects include pack sizes, physical attributes, case conversions, stock, restock delays and consumption rates.
+- src/domain/service.ts exports createService. Use one browser instance and subscribe through useSyncExternalStore. Read snapshots by reference until notified. Use a fresh in-memory instance for isolated calculations and tests.
+- The service exposes search, facets, details, convert, calculateLinePrice, checkAvailability, estimateConsumption, calculateQuotation, getQuotation, quantityField and validateEnquiry. Search uses case-insensitive AND tokens across SKU, category, name and attributes. Exact filter values come from facets. Stock filtering means at least one available pack. Sort prices by base pack price with SKU tie-breaking.
+- add, update, remove, clear and setDeliveryZone require the expected revision as their last argument. Check ok before reading data. A refusal supplies code and reason. Mutations include revision and changed. Use quantityField with raw text and the revision captured when editing began. Render its error inline. Never substitute a default quantity on invalid input.
+- Enquiry validation requires a nonempty quote, zone, contact and organization names, and a syntactically valid email. Optional phone accepts 7–15 digits and a leading plus. Notes are limited to 2,000 characters. Keep form values transient. A valid result only confirms local validation.
+
+See [commercial policy](docs/business-rules.md) and [demand assumptions](docs/consumption-assumptions.md).
+
+## Draft recovery and limitations
+
+Browser storage uses stockpilot.supplyhub.quotation.v1. Only schemaVersion 1, catalogueVersion sh-v1, revision, zoneId and unique SKU/quantityPacks lines are saved. Prices and availability are recomputed. Removal is explicit. Clear resets lines and zone while preserving revision history. Only successful material changes increment revision, including zone changes. A no-op never writes.
+
+Malformed, incompatible or duplicate-line drafts are left untouched. An invalid snapshot starts an empty in-memory session. Read/write failures switch to memory-only operation. Observe snapshot.persistence for invalid, unavailable, memory or conflict states. Unsaved changes are lost on reload. When an external change is detected before saving, edits are blocked until reload. Storage comparison is optimistic. Browser localStorage does not guarantee atomic compare-and-set across tabs. There is no live multi-tab subscription, cloud sync or automatic migration.
+
+## Future integration
+
+After independent acceptance, inventory capabilities and seek separate approval before making a sibling agentified copy. Keep the original and official runtime intact. Wrap service operations in schema-validated adapters. Use the page singleton only for local interactions. Never send form data, saved drafts or browser credentials to a partner. Potential public reads include catalogue, conversions, demonstration availability, pricing, demand scenarios and stateless quotes with explicit arguments. Use fresh memory instances and explicit caller authorization. No assistant, bridge, permissions, hosting configuration or orchestrator is included.
+
+Full purchasing UI, imagery, interaction testing, focus restoration and responsive storefront acceptance are deferred.
