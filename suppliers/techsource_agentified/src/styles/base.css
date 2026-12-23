@@ -22,8 +22,10 @@ small {display:block;color:var(--ts-muted);font-size:.82rem}
 .ts-bar {min-height:76px;justify-content:space-between}
 .ts-brand {font-weight:800;font-size:1.55rem;letter-spacing:-.06em;gap:.55rem}
 .ts-brand img {width:34px;height:34px}
-.ts-bar nav {gap:clamp(.6rem,2vw,2rem)}
+.ts-bar nav {flex-wrap:wrap;gap:clamp(.6rem,2vw,2rem)}
 .ts-bar nav button,.ts-bar nav a {border:0;background:none;font-size:.91rem;font-weight:600;padding:.65rem .1rem}
+.ts-bar nav a.ts-nav-assistant {display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .75rem;border-radius:6px;background:var(--ts-blue);color:white}
+.ts-bar nav a.ts-nav-assistant:hover {background:#0c42c6}
 .ts-brand,.ts-bar nav a,.ts-bar nav button,.ts-quote-button {white-space:nowrap}
 .ts-quote-button,.ts-primary {color:white;background:var(--ts-blue);border-color:var(--ts-blue)}
 .ts-primary:hover,.ts-quote-button:hover {color:white;background:#0c42c6}
