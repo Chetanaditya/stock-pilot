@@ -31,7 +31,23 @@ export function App() {
   function reset() {choose('');setInStock(false);setQuery('');setSort('featured')}
   return <div className="ts-shell"><a className="ts-skip" href="#catalogue">Skip to catalogue</a>
     <header className="ts-header"><div className="ts-wrap ts-bar"><a href="#top" aria-label="TechSource home"><Brand/></a>
-      <nav aria-label="Main navigation"><a href="#catalogue">Catalogue</a><button onClick={()=>setPanel('compare')}>Compare</button><button onClick={()=>setPanel('compatibility')}>Compatibility</button><button onClick={()=>setPanel('enquiry')}>Corporate enquiry</button></nav>
+      <nav aria-label="Main navigation"><a href="#catalogue">Catalogue</a><button onClick={()=>setPanel('compare')}>Compare</button><button onClick={()=>setPanel('compatibility')}>Compatibility</button><button onClick={()=>setPanel('enquiry')}>Corporate enquiry</button>
+        <a className="ts-nav-assistant" href="#assistant" onClick={event => {
+          if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+          // Let the native fragment jump finish before focusing the mounted chat.
+          window.setTimeout(() => {
+            const input = document.querySelector<HTMLInputElement>('#ns-input')
+            if (!input) return
+            const rect = input.getBoundingClientRect()
+            input.focus({ preventScroll: rect.top >= 0 && rect.bottom <= window.innerHeight })
+          }, 0)
+        }}>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6 3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3Z" />
+          </svg>
+          Ask TechSource
+        </a>
+      </nav>
       <button className="ts-quote-button" onClick={()=>setPanel('quotation')}>My quotation <b>{state.draft.lines.length}</b></button>
     </div></header>
     <main id="top"><section className="ts-hero"><div className="ts-wrap ts-hero-grid"><div>
