@@ -1,3 +1,4 @@
+import { packSizeLabel } from './counts.ts'
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import './shop.css'
 import { Buy, Detail, Photo } from './Products.tsx'
@@ -78,15 +79,7 @@ export function App() {
       </div>
       <nav aria-label="Main navigation"><div className="wrap">
         {groups.map(k=><a key={k} href="#catalogue" onClick={()=>browse(k)}>{names[k]}</a>)}
-        <a className="ask" href="#assistant" onClick={e=>{
-          if (e.button!==0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
-          window.setTimeout(()=>{
-            const input = document.querySelector<HTMLInputElement>('#agent-app #ns-input')
-            if (!input) return
-            const rect = input.getBoundingClientRect()
-            input.focus({preventScroll:rect.top>=0 && rect.bottom<=window.innerHeight})
-          },0)
-        }}>
+        <a className="ask" href="#assistant">
           <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="2" aria-hidden="true">
             <path d="M3 4h18v14H9l-6 4zM7 9h10M7 13h6"/>
           </svg>Ask SupplyHub
@@ -134,7 +127,7 @@ export function App() {
               if (e.target.value) next[key]=e.target.value
               else delete next[key]
               setFilters(next)
-            }}><option value="">{label(key)}</option>{values.map(v=><option key={v}>{v}</option>)}</select>)}
+            }}><option value="">{label(key)}</option>{values.map(v=><option key={v} value={v}>{key==='packSize' ? packSizeLabel(v) : v}</option>)}</select>)}
           <button className="clear" onClick={()=>browse()}>Clear filters</button>
         </div>
         <p className="fine">All prices exclude GST. Stock is illustrative. Images show samples, not exact pack counts.</p>
