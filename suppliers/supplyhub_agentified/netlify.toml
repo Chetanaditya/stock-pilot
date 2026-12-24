@@ -1,0 +1,6 @@
+[build]
+command = "cd suppliers/supplyhub_agentified && npm ci && npm run build:agent"
+publish = "suppliers/supplyhub_agentified/dist"
+
+[build.environment]
+NODE_VERSION = "24"
