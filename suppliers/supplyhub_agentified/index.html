@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SupplyHub | Office consumables</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <section class="assistant" id="assistant" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <h2 id="assistant-heading">Ask SupplyHub</h2>
+        <p>Plan supplies, check illustrative stock and prepare a local quotation. All amounts exclude GST. Each change requires your confirmation.</p>
+        <p>Your chosen AI provider receives your messages and tool results, including draft details when used. Usage is billed to your provider account. Keep contact details and credentials out of chat.</p>
+        <p id="assistant-status" role="status">Connecting to SupplyHub Assistant… If unavailable, you can still use the storefront.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </section>
+    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/site.js"></script>
+  </body>
+</html>

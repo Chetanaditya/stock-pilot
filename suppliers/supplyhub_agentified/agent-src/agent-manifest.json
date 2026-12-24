@@ -1,0 +1,89 @@
+{
+  "brand": "SupplyHub Assistant",
+  "networks": [
+    {
+      "name": "supplyhub_assistant",
+      "front_man": "supplyhub_assistant",
+      "hocon": "./supplyhub_assistant.network.json",
+      "description": "Explore demonstration office supplies, estimate consumption, check stock, price bulk purchases and manage a local quotation in INR excluding GST.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Find A4 paper in stock.",
+        "How many packs cover 6050 sheets of SH-PP-001?",
+        "Estimate a month of SH-PP-001 for 50 employees using the listed assumptions.",
+        "Compare 29 and 30 packs of SH-PP-001 with regional delivery.",
+        "Add two packs of SH-PP-001 to my quotation.",
+        "Place my order and charge my card."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "supplyhub_assistant",
+    "front_man": "supplyhub_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532D"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "supplyhub_assistant",
+        "front_man": "supplyhub_assistant",
+        "aliases": [
+          "supplyhub_assistant"
+        ],
+        "url": "supplyhub_assistant"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_products",
+      "get_product_details",
+      "check_availability",
+      "convert_quantities",
+      "calculate_bulk_pricing",
+      "estimate_consumption",
+      "calculate_quotation",
+      "estimate_delivery",
+      "get_quotation",
+      "add_to_quote",
+      "set_quote_quantity",
+      "remove_quote_line",
+      "set_delivery_zone",
+      "add_consumption_recommendation"
+    ]
+  }
+}
