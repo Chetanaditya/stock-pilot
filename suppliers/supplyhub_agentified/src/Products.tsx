@@ -1,5 +1,6 @@
+import { count } from './counts.ts'
 import { useId, useState, useSyncExternalStore } from 'react'
-import { contents, label, price, shop } from './shop.ts'
+import { contents, label, price, savingsPreview, shop } from './shop.ts'
 import type { Product } from './domain/types.ts'
 import type { Edit } from './domain/quantityField.ts'
 
@@ -17,9 +18,7 @@ export function Buy({p}:{p:Product}) {
   if (!field.ok) return <p>{field.reason}</p>
   const {text,committed,projectedPacks,error,atLimit,conflict} = field.data
   const stock = shop.checkAvailability(p.sku,projectedPacks ?? (committed || 1))
-  const projected = projectedPacks ? shop.calculateLinePrice(p.sku,projectedPacks) : null
-  const current = projected?.ok ? projected.data : null
-  const next = shop.tiers(p).find(b=>b.packs > (projectedPacks ?? committed))
+  const savings = savingsPreview(p,projectedPacks)
   const change = (value:string) => {
     setNotice(null)
     setEdit({text:value,revision:edit?.revision ?? revision})
@@ -32,19 +31,16 @@ export function Buy({p}:{p:Product}) {
     if (result.ok) setEdit(null)
     setNotice({revision:result.revision,text:result.ok ? 'Added to quotation.' : result.reason})
   }}>
-    <div className="pack">{contents(p)} / pack · {p.packsPerCase} packs / case</div>
+    <div className="pack">{contents(p)} / pack · {count(p.packsPerCase,'pack')} / case</div>
     <p className="price"><strong>{price(p.packPaise)}</strong> / pack <small>excl. GST</small></p>
     <div className="fine">{price(p.packPaise/p.unitsPerPack,true)} per {p.unit} · base rate</div>
     {stock.ok && <div className="stock">
-      <span className={stock.data.shortfallPacks ? 'short' : ''}>{stock.data.availablePacks} packs in stock</span>
+      <span className={stock.data.shortfallPacks ? 'short' : ''}>{count(stock.data.availablePacks,'pack')} in stock</span>
       {stock.data.shortfallPacks>0 && <div>{stock.data.shortfallPacks} short of {stock.data.requestedPacks} · {
         stock.data.replenishmentDays===null ? 'Full replenishment unknown' :
-        'Restock in '+stock.data.replenishmentDays+' business days'}</div>}
+        'Restock in '+count(stock.data.replenishmentDays,'business day')}</div>}
     </div>}
-    <div className="tier">
-      {current && current.discountBps>0 ? current.discountBps/100+'% off · '+price(current.netPaise)+' for '+current.quantityPacks+' packs'
-        : next ? 'Save '+next.discountBps/100+'% from '+next.packs+' packs' : 'Maximum tier reached'}
-    </div>
+    {savings && <div className="tier">{savings}</div>}
     <div className="actions">
       <div className="step">
         <button type="button" aria-label={'Decrease packs of '+p.name} disabled={!!error || text==='1'}
@@ -59,7 +55,7 @@ export function Buy({p}:{p:Product}) {
         : <button className="primary" disabled={!!error}>Add to quote</button>}
     </div>
     <div id={id} role="status" className={error ? 'feedback error' : 'feedback'}>
-      {error || message} {committed>0 && committed+' packs in quote'}
+      {error || message} {committed>0 && count(committed,'pack')+' in quote'}
     </div>
   </form>
 }
@@ -76,7 +72,7 @@ export function Detail({p}:{p:Product}) {
       <table><thead><tr><th>From</th><th>Discount</th><th>Per pack</th></tr></thead>
         <tbody>{shop.tiers(p).map(b=>{
           const rate = shop.calculateLinePrice(p.sku,b.packs)
-          return <tr key={b.packs}><td>{b.packs} {b.packs===1?'pack':'packs'}</td>
+          return <tr key={b.packs}><td>{count(b.packs,'pack')}</td>
             <td>{b.discountBps/100}%</td><td>{rate.ok && price(rate.data.netPaise/b.packs,true)}</td></tr>
         })}</tbody></table>
       <p className="fine">Whole packs only, up to 999 per SKU. Discounts apply to the entire line, including loose packs. A draft does not reserve stock.

@@ -1,3 +1,4 @@
+import { count } from './counts.ts'
 import type { availability } from './domain/pricing.ts'
 import type { Line } from './domain/quotation.ts'
 import type { Basis } from './domain/types.ts'
@@ -16,10 +17,13 @@ export function parseWhole(text:string) {
 }
 
 export function stockMessage(stock:ReturnType<typeof availability>) {
-  if (!stock.shortfallPacks) return 'All '+stock.requestedPacks+' packs available now.'
+  if (!stock.shortfallPacks) {
+    const prefix = stock.requestedPacks===1 ? '' : 'All '
+    return prefix+count(stock.requestedPacks,'pack')+' available now.'
+  }
   return stock.immediatePacks+' available now · '+stock.shortfallPacks+' short. '+
     (stock.replenishmentDays===null ? 'Complete replenishment unknown.' :
-      'Replenishment in '+stock.replenishmentDays+' business days.')
+      'Replenishment in '+count(stock.replenishmentDays,'business day')+'.')
 }
 
 export function focusAfterRemoval(lines:readonly Line[],sku:string) {

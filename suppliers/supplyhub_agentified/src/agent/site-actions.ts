@@ -1,3 +1,4 @@
+import { count, deliveryTime } from '../counts.ts'
 import { shop, price } from '../shop.ts'
 import { createService } from '../domain/service.ts'
 import { memoryStorage } from '../domain/storage.ts'
@@ -83,17 +84,17 @@ function preflight(name:Change,args:Args) {
       if (!result.ok) return result
       const plan = result.data
       const a = plan.assumptions
-      details['Fictional assumptions'] = a.count+' ('+a.basis+'), '+a.months+' month(s)'+
-        (a.basis.endsWith('Day') ? ', '+a.days+' workdays/month' : a.monthlyActivity ? ', count per month' : '')+
-        ', '+a.units+' '+plan.unit+' per '+a.per+', '+a.safetyPercent+'% safety, '+a.existingUnits+' on hand'
-      details['Estimated addition'] = plan.packs+' packs, '+plan.surplusUnits+' surplus '+plan.unit
+      details['Fictional assumptions'] = a.count+' ('+a.basis+'), '+count(a.months,'month')+
+        (a.basis.endsWith('Day') ? ', '+count(a.days,'workday')+'/month' : a.monthlyActivity ? ', count per month' : '')+
+        ', '+count(a.units,plan.unit)+' per '+a.per+', '+a.safetyPercent+'% safety, '+a.existingUnits+' on hand'
+      details['Estimated addition'] = count(plan.packs,'pack')+', surplus: '+count(plan.surplusUnits,plan.unit)
     }
   }
   details.Zone = (before.data.zoneId ?? 'Pending')+' → '+(after.data.zoneId ?? 'Pending')
   details.Merchandise = price(before.data.subtotalPaise)+' → '+price(after.data.subtotalPaise)
   details.Freight = amount(before.data.delivery.feePaise)+' → '+amount(after.data.delivery.feePaise)
   details['Total excl. GST'] = amount(before.data.totalPaise)+' → '+amount(after.data.totalPaise)
-  details.Delivery = after.data.delivery.businessDays ? after.data.delivery.businessDays.join('–')+' business days' :
+  details.Delivery = after.data.delivery.businessDays ? deliveryTime(after.data.delivery.businessDays) :
     after.data.lines.some(l=>!l.stock.fullFulfilmentKnown) ? 'Unknown replenishment' : 'No complete estimate'
   if (persistence!=='saved') details.Storage = 'In memory only. Changes may be lost on reload.'
   return success({details,previousZone:before.data.zoneId,previousPacks:previous?.quantityPacks ?? 0,resultingPacks:next?.quantityPacks ?? 0})

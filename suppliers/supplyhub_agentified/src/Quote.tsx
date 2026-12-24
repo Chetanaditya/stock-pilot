@@ -1,3 +1,4 @@
+import { count, deliveryTime } from './counts.ts'
 import { useRef, useState, useSyncExternalStore } from 'react'
 import { zones, type Zone } from './domain/quotation.ts'
 import type { Edit } from './domain/quantityField.ts'
@@ -91,7 +92,7 @@ export function Quote() {
         const {text,error,conflict,projectedPacks} = field.data
         const preview = edit && projectedPacks ? shop.calculateLinePrice(sku,projectedPacks) : null
         return <article className="lineItem" key={sku}>
-          <div><h3>{item.data.name}</h3><small>{sku} · {line.quantityPacks} packs · {line.discountBps/100}% off</small></div>
+          <div><h3>{item.data.name}</h3><small>{sku} · {count(line.quantityPacks,'pack')} · {line.discountBps/100}% off</small></div>
           <strong>{price(line.netPaise)}</strong>
           <p className="fine">{stockMessage(line.stock)}</p>
           <form onSubmit={event=>{
@@ -99,7 +100,7 @@ export function Quote() {
             if (!edit || error) return
             const action = shop.update(sku,text,edit.revision)
             if (action.ok) {reset(sku);focus(sku)}
-            setMessage(action.ok ? 'Saved '+sku+' at '+text+' packs.' : action.reason)
+            setMessage(action.ok ? 'Saved '+sku+' at '+count(Number(text),'pack')+'.' : action.reason)
           }}>
             <label>Packs<input id={'qty-'+sku} aria-label={'Packs of '+item.data.name} inputMode="numeric"
               value={text} aria-invalid={!!error} aria-describedby={'hint-'+sku} readOnly={conflict}
@@ -137,7 +138,7 @@ export function Quote() {
             {(Object.keys(zones) as Zone[]).map(id=><option key={id} value={id}>{zoneNames[id]}</option>)}
           </select></label>
           {draft.zoneId && <p className="fine">{price(zones[draft.zoneId].fee)} delivery, free from {price(zones[draft.zoneId].freeAt)} after discounts, excl. GST.</p>}
-          <p role="status">{delivery.businessDays ? delivery.businessDays.join('–')+' business days including replenishment.' :
+          <p role="status">{delivery.businessDays ? deliveryTime(delivery.businessDays)+' including replenishment.' :
             lines.some(l=>!l.stock.fullFulfilmentKnown) ? 'Complete delivery unknown. Replenishment is unconfirmed.' : 'Select a zone for a delivery estimate.'}</p>
         </div>
         <dl aria-live="polite">
@@ -148,7 +149,7 @@ export function Quote() {
           <div><dt>Total excl. GST</dt><dd>{total}</dd></div>
         </dl>
       </div>
-      <Enquiry revision={revision} blocked={blocked} summary={lines.length+' product lines · '+(draft.zoneId ? zoneNames[draft.zoneId] : 'Zone pending')+' · '+total+' excl. GST'}/>
+      <Enquiry revision={revision} blocked={blocked} summary={count(lines.length,'product line')+' · '+(draft.zoneId ? zoneNames[draft.zoneId] : 'Zone pending')+' · '+total+' excl. GST'}/>
     </>}
   </section>
 }

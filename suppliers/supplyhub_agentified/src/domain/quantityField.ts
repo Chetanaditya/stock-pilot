@@ -1,3 +1,4 @@
+import { count } from '../counts.ts'
 import { parsePacks } from './pricing.ts'
 import type { Draft } from './storage.ts'
 import { MAX_PACKS } from './types.ts'
@@ -21,7 +22,7 @@ export function quantityField(draft:Draft, sku:string, mode:'add'|'edit', edit:E
   else if (!adding && !committed) error = 'Line no longer in the quotation.'
   else if (atLimit) error = 'Maximum 999 packs already in quotation.'
   else if (!parsed.ok) error = parsed.reason
-  else if (adding && parsed.data > remaining) error = 'Only '+remaining+' more packs can be added.'
+  else if (adding && parsed.data > remaining) error = 'Only '+count(remaining,'more pack')+' can be added.'
   const projectedPacks = !error && parsed.ok ? parsed.data + (adding ? committed : 0) : null
   return {text,committed,remaining,atLimit,conflict,error,projectedPacks}
 }
